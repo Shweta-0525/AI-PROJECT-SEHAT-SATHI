@@ -43,6 +43,10 @@ def home():
 
 @app.route("/api/health", methods=["GET","POST"])
 def health_assistant():
+    if request.method == "GET":
+        "status": "ok",
+        "message": "SehatSathi Backend Running"
+        })
 
     data = request.get_json(silent=True) or {}
 
