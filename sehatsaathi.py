@@ -41,7 +41,7 @@ def home():
 # GROQ AI HEALTH ASSISTANT
 # -------------------------------
 
-@app.route("/api/health", methods=["POST"])
+@app.route("/api/health", methods=["GET","POST"])
 def health_assistant():
 
     data = request.get_json(silent=True) or {}
@@ -167,7 +167,7 @@ general health information, not medical diagnosis.
 # -------------------------------
 # MEDICINE AI API 
 # -------------------------------
-@app.route("/api/medicine", methods=["POST"])
+@app.route("/api/medicine", methods=[ "POST"])
 def medicine_assistant():
     data = request.get_json(silent=True) or {}
     ocr_text = data.get("text", "").strip()
