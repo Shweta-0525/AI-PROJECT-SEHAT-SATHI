@@ -78,7 +78,7 @@ async function showMedicineUses(ocrText) {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:5000/api/medicine",
+            "https://ai-project-sehat-sathi.onrender.com/api/medicine",
             {
                 method: "POST",
 
@@ -491,7 +491,7 @@ async function sendHealthProblem(problem) {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:5000/api/health",
+            "https://ai-project-sehat-sathi.onrender.com/api/health",
             {
                 method: "POST",
                 headers: {
