@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta name="viewport"
+    content="width=device-width,
+    initial-scale=1.0">
+    <link rel="stylesheet" href="sehatsathi.css">
+    <meta charset="UTF-8">
+    <title>sehat sathi</title>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<script src="sehatsathi.js" defer></script>
+</head>
+<body>
+    <nav class="navbar">
+    <h2 class="logo">
+       🩵<span class="sehat">Sehat</span> 
+       <span class="sathi">Sathi</span>
+    </h2>
+    <div class="nav-links">
+    <a href="#">🏚️Home</a>
+    <a href="#">about</a>
+    <a href="#">Features</a>
+    <a href="#">Find Doctors</a>
+    <a href="#">Emergency</a>
+    <a href="#">Contact</a>
+    </div>
+    </nav>
+    <section class="welcome">
+        <div class="welcome-text">
+            <h1>Welcome to sehat sathi❤️</h1>
+            <h2>Your Health,Our Priority</h2>
+            <p>Apni health se judi koi bhi problem mujhse poochiye.</p>
+               <p>Main aapki madad karne ke liye hamesha yahan hoon❤️.</p> 
+            
+            <button>🎤Bolkar poochhein</button>
+            <button>⌨️Likhkar poochhein</button>
+        </div>
+        <div class="doctor-area">
+<div class="doctor-quote">
+    <h3>Namaste!👋</h3>
+    <p>Apni sehat ki baat mujhse kariye❤️</p>
+    <p>Main aapki madad karne ki poori koshish karungi</p>
+</div>
+        <img src="DOCTOR.jpeg" 
+        alt="Sehat Sathi Doctor Didi"
+        class="doctor-image">
+    </div>
+    </section>
+        <section class="features">
+            <h1>Our Services</h1>
+            <p>Choose how we can help you</p>
+            <div class="feature-container">
+                <div class="feature-card">
+                    <h2>🎤Voice Assistant</h2>
+                    <p>Speak in your language and share your health concerns.</p>
+                    <p id="spokenText"></p>
+                    <button class="feature-btn" id="startSpeakingBtn">🎤Start Speaking</button>
+                </div>
+                <div class="feature-card">
+                    <h2>⌨️Text Assistant</h2>
+                    <p>Type your health problem and get helpful information.</p>
+                    <textarea id="typedProblem" rows="3" placeholder="Type your problem here..."></textarea>
+                    <button class="feature-btn" id="submitProblemBtn">⌨️Submit problem</button>
+                    <p id="typedText"></p>
+                </div>
+                <div class="feature-card">
+                <h2>💊Medical Scanner</h2>
+                <p>Uplod a medicine photo to read its lebal informaation.</p>
+                <input type="file" id="medicinePhoto" accept="image/*">
+                <button class="feature-btn" id="scanMedicineBtn">💊Upload Medicine photo</button>
+                <img  id="medicinePreview" width="150" style="display:none;">
+                <div class="ocr-box">
+                <p id="ocrStatus"></p>
+                <div id="ocrResult"></div>
+                </div>
+                </div>
+                <div class="feature-card">
+                    <h2>🏥Nearby doctors</h2>
+                    <p>Find verified doctors and hospitals near you.</p>
+                    <button class="feature-btn" id="locationBtn">📍Share My Location </button>
+                    <div id="doctorResults"></div>
+                </div>
+                <div class="feature-card">
+                    <h2>🚨Emergency helps</h2>
+                    <p>Find emergency assistance when urgent care is needed.</p>
+                <div class="emergency-call-buttons">
+
+    <a href="tel:112" class="emergency-call-btn">
+        📞 Call 112 - Emergency
+    </a>
+
+    <a href="tel:108" class="emergency-call-btn">
+        🚑 Call 108 - Ambulance
+    </a>
+
+    <a href="tel:102" class="emergency-call-btn">
+        🚑 Call 102 - Ambulance
+    </a>
+</div>
+                </div>
+            </div>z
+        </section>
+        <div id="hospitalModal" class="hospital-modal">
+            <div class="hospital-content">
+                <div class="hospital-header">
+                    <h2>🏥 Find hospitals & Clinics</h2>
+                    <button id="closeHospitalBtn">❌</button>
+                </div>
+                <div class="district-box">
+                    <h3>📍Your District</h3>
+                    <p id="districtName"> Your district will appear here</p>
+                </div>
+                <input type="text" 
+                id="hospitalSearch"
+                placeholder="search hospital or clinic...">
+                <div class="hospital-filters">
+                    <button class="filter-btn"
+                    data-filter="all">All</button>
+                    <button class="filter-btn"
+                    data-filter="government">Government</button>
+                    <button class="filter-btn"
+                    data-filter="private">Private</button>
+                    <button class="filter-btn"
+                    data-filter="clinic">Clinics</button>
+                    <button class="filter-btn"
+                    data-filter="phc">PHC/CHC</button>
+                </div>
+                <div class="hospital-list">
+                    <h3>🏥Hospital Results</h3>
+                    <div id="hospitalResults">
+                        <p>Hospital information will appear here.</p>
+                    </div>
+                </div>
+                <div class="hospital-map-section">
+                    <h3>🏥Hospital Map</h3>
+                    <div id="hospitalMap">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <section class="safety">
+        <h1>Your Safety Matters</h1>
+        <p>We are here to support you with care and responsiblity</p>
+        <div class="safety-container">
+            <div class="safety-card">
+                <h2>🛡️Safety Promise</h2>
+                <p>Your privacy and safety are important to us.</p>
+            </div>
+            <div class="safety-card">
+                <h2>💡important Note</h2>
+                <p>Sehat Sathi is not a doctor and does not provide medical diagnosis and prescriptions.</p>
+            </div>
+            <div class="safety-card">
+                <h2>❤️Our Mission</h2>
+                <p>To make basic health information accessible to everyone.</p>
+            </div>
+        </div>
+        </section>
+    
+    <footer class="footer">
+        <h2>🩵Sehat Sathi</h2>
+        <p>Aapka Sehat, Hamara Sath❤️</p>
+        <p>Making basic health information accessible to everyone.</p>
+        <p>@ 2026 Sehat Sathi. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>
