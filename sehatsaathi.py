@@ -172,10 +172,14 @@ general health information, not medical diagnosis.
 # -------------------------------
 # MEDICINE AI API 
 # -------------------------------
-@app.route("/api/medicine", methods=[ "POST"])
+@app.route("/api/medicine", methods=[ "GET","POST"])
 def medicine_assistant():
+    if request.method == "POST":
     data = request.get_json(silent=True) or {}
     ocr_text = data.get("text", "").strip()
+    return jsonify({
+        "reply":f"Dawai ka'{text}' mil gaya."
+    })
 
     if not ocr_text:
         return jsonify({"error": "No medicine text found."}), 400
