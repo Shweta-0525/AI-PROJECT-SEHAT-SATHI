@@ -44,6 +44,7 @@ def home():
 @app.route("/api/health", methods=["GET","POST"])
 def health_assistant():
     if request.method == "GET":
+        return jsonify({
         "status": "ok",
         "message": "SehatSathi Backend Running"
         })
