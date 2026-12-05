@@ -23,7 +23,7 @@ frontend_origin = os.getenv(
     "FRONTEND_ORIGIN", "http://127.0.0.1:5500"
 )
 
-CORS(app, origins=[frontend_origin])
+CORS(app)
 
 
 # -------------------------------
